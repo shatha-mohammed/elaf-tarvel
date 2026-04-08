@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ايلاف للسياحة | وجهتك القادمة</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="style.css">    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav id="navbar">
+    <div class="logo">ايلاف<span>للسياحة</span></div>
+    
+    <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#tours">الرحلات</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contact">اتصل بنا</a></li>
+    </ul>
+</nav>
+
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>استكشف العالم بلمسة هندسية</h1>
+            <p>نصمم لك رحلات تفاعلية تأخذك إلى أبعد من الخيال.</p>
+            <button class="cta-button">ابدأ رحلتك الآن</button>
+        </div>
+    </header>
+
+  <section id="tours" class="tours-container">
+    <div class="tour-card">
+        <div class="tour-img" style="background-image: url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=600&q=80');">
+            <span class="price-tag">800$</span>
+        </div>
+        <div class="tour-info">
+            <h3>إيطاليا الساحرة</h3>
+            <p>7 أيام من الفخامة في روما وفلورنسا مع جولات خاصة.</p>
+            <div class="tour-details">
+                <span>📍 روما</span>
+                <span>🗓️ 7 أيام</span>
+            </div>
+            <button class="book-btn">احجز الآن</button>
+        </div>
+    </div>
+
+    <div class="tour-card">
+        <div class="tour-img" style="background-image: url('https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=600&q=80');">
+            <span class="price-tag">1200$</span>
+        </div>
+        <div class="tour-info">
+            <h3>جبال سويسرا</h3>
+            <p>استمتع بهدوء الطبيعة السويسرية والقمم الثلجية المذهلة.</p>
+            <div class="tour-details">
+                <span>📍 جنيف</span>
+                <span>🗓️ 5 أيام</span>
+            </div>
+            <button class="book-btn">احجز الآن</button>
+        </div>
+    </div>
+
+    <div class="tour-card">
+        <div class="tour-img" style="background-image: url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80');">
+            <span class="price-tag">500$</span>
+        </div>
+        <div class="tour-info">
+            <h3>تركيا التاريخية</h3>
+            <p>مزيج من الحضارة العثمانية والجمال العصري في إسطنبول.</p>
+            <div class="tour-details">
+                <span>📍 إسطنبول</span>
+                <span>🗓️ 6 أيام</span>
+            </div>
+            <button class="book-btn">احجز الآن</button>
+        </div>
+    </div>
+    <div class="tour-card">
+    <div class="tour-img" style="background-image: url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80');">
+        <span class="price-tag">950$</span>
+    </div>
+    <div class="tour-info">
+        <h3>سحر اليونان</h3>
+        <p>استمتع بغروب الشمس الساحر في سانتوريني والمباني البيضاء الأنيقة.</p>
+        <div class="tour-details">
+            <span>📍 سانتوريني</span>
+            <span>🗓️ 6 أيام</span>
+        </div>
+        <button class="book-btn">احجز الآن</button>
+    </div>
+</div>
+
+<div class="tour-card">
+    <div class="tour-img" style="background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80');">
+        <span class="price-tag">1100$</span>
+    </div>
+    <div class="tour-info">
+        <h3>أضواء باريس</h3>
+        <p>جولة رومانسية تحت برج إيفل واستكشاف أعظم متاحف الفن العالمية.</p>
+        <div class="tour-details">
+            <span>📍 باريس</span>
+            <span>🗓️ 4 أيام</span>
+        </div>
+        <button class="book-btn">احجز الآن</button>
+    </div>
+</div>
+
+<div class="tour-card">
+    <div class="tour-img" style="background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80');">
+        <span class="price-tag">1500$</span>
+    </div>
+    <div class="tour-info">
+        <h3>تقاليد اليابان</h3>
+        <p>مزيج مذهل بين ناطحات السحاب في طوكيو ومعابد كيوتو الهادئة.</p>
+        <div class="tour-details">
+            <span>📍 طوكيو</span>
+            <span>🗓️ 10 أيام</span>
+        </div>
+        <button class="book-btn">احجز الآن</button>
+    </div>
+</div>
+    
+</section>
+
+<section id="about" class="about-container">
+    <div class="about-content">
+        <div class="about-text">
+            <h2>من نحن</h2>
+            <h3>نصمم لك تجارب لا تُنسى بلمسة هندسية</h3>
+            <p>
+                في <strong>ايلاف للسياحة</strong>، نؤمن أن السفر هو فن اكتشاف المجهول. نحن فريق شغوف يجمع بين دقة الهندسة وجمال الاستكشاف، لنقدم لك رحلات سياحية متكاملة تلبي تطلعاتك.
+            </p>
+            <ul class="about-features">
+                <li>✅ تخطيط دقيق لكل تفاصيل الرحلة.</li>
+                <li>✅ وجهات حصرية وفريدة حول العالم.</li>
+                <li>✅ دعم فني وإرشادي على مدار الساعة.</li>
+            </ul>
+<a href="#team" class="cta-button" style="text-decoration: none; display: inline-block;">تعرف على فريقنا</a>        </div>
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80" alt="سفر واستكشاف">
+        </div>
+    </div>
+</section>
+
+<section id="team" class="team-container">
+    <div class="section-title">
+        <h2>فريق العمل</h2>
+        <p>نخبة من الخبراء والمهندسين لضمان رحلة مثالية</p>
+    </div>
+
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="team-img" style="background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80');"></div>
+            <div class="team-info">
+                <h3>المهندسة شذا</h3>
+                <span>المؤسس والمدير التنفيذي</span>
+                <p>رؤية هندسية في عالم السياحة والاستكشاف.</p>
+            </div>
+        </div>
+
+        <div class="team-card">
+            <div class="team-img" style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80');"></div>
+            <div class="team-info">
+                <h3>أحمد علي</h3>
+                <span>مخطط رحلات دولي</span>
+                <p>خبير في تنسيق المسارات اللوجستية المعقدة.</p>
+            </div>
+        </div>
+
+        <div class="team-card">
+            <div class="team-img" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80');"></div>
+            <div class="team-info">
+                <h3>سارة منصور</h3>
+                <span>مستشارة تجربة العميل</span>
+                <p>تضمن لك الراحة والرفاهية في كل خطوة.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact-container">
+    <div class="section-title">
+        <h2>تواصل معنا</h2>
+        <p>فريقنا جاهز للإجابة على جميع استفساراتك وتخطيط رحلتك</p>
+    </div>
+
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <div class="info-item">
+                <span class="icon">📍</span>
+                <div>
+                    <h4>موقعنا</h4>
+                    <p>الرياض، المملكة العربية السعودية</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="icon">📞</span>
+                <div>
+                    <h4>اتصل بنا</h4>
+                    <p>+966 500 000 000</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="icon">📧</span>
+                <div>
+                    <h4>البريد الإلكتروني</h4>
+                    <p>info@Elaf-travel.com</p>
+                </div>
+            </div>
+        </div>
+
+        <form class="contact-form">
+            <div class="input-group">
+                <input type="text" placeholder="الاسم الكامل" required>
+                <input type="email" placeholder="البريد الإلكتروني" required>
+            </div>
+            <input type="text" placeholder="الموضوع">
+            <textarea placeholder="رسالتك هنا..." rows="5" required></textarea>
+            <button type="submit" class="cta-button">إرسال الرسالة</button>
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <h2>ايلاف<span>للسياحة</span></h2>
+            <p>نأخذك في رحلات هندسية متكاملة حول العالم.</p>
+        </div>
+        
+        <div class="footer-links">
+            <h3>روابط سريعة</h3>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#tours">الرحلات</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h3>تواصل معنا</h3>
+            <p>📧 info@Elaf-travel.com</p>
+            <p>📞 +966 500 000 000</p>
+            <div class="social-icons">
+                <span>Instagram</span> | <span>Twitter</span> | <span>Facebook</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>جميع الحقوق محفوظة &copy; 2026 | تصميم المهندسة <strong>شذا</strong></p>
+    </div>
+</footer>
+
+<script src="script.js"></script></body>
+</html>

@@ -1,0 +1,653 @@
+/* 1. الإعدادات العامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* 2. القائمة العلوية (Navbar) */
+#navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    z-index: 1000;
+    transition: 0.4s all ease;
+    background: transparent;
+}
+
+#navbar.scrolled {
+   background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px); /* تأثير الزجاج الضبابي */
+    padding: 10px 8%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#navbar.scrolled .logo, #navbar.scrolled .nav-links a {
+    color: #333;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+    z-index: 10002; /* لضمان بقاء اللوجو فوق المنيو */
+}
+
+.logo span {
+    color: #ff5a5f;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-right: 30px;
+}
+
+.nav-links a {
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff5a5f;
+}
+
+/* 3. زر الهامبرغر */
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    z-index: 10005; /* أعلى شيء في الصفحة */
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+/* 4. قسم الـ Hero */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+/* تنسيق الزر الأساسي (الرابط) */
+.cta-button {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background: #ff5a5f;
+    color: white !important; /* نضمن إن اللون يضل أبيض */
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.4s all ease; /* سرعة الحركة */
+    box-shadow: 0 4px 15px rgba(255, 90, 95, 0.3);
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* تأثير الهوفر (Hover Effect) */
+.cta-button:hover {
+    background: #e34b50; /* درجة أغمق شوي من الأحمر */
+    transform: translateY(-5px) scale(1.05); /* يرتفع لفوق ويكبر نتفة */
+    box-shadow: 0 8px 25px rgba(255, 90, 95, 0.5); /* الظل بيصير أوضح */
+    color: white !important;
+}
+
+/* تأثير عند الضغط (Active) */
+.cta-button:active {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 90, 95, 0.3);
+}
+
+/* 5. الميديا كويري (الموبايل) */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+  /* لما تعملي سكرول (ينضاف كلاس scrolled)، حوّل لون خطوط الهامبرغر لأسود */
+#navbar.scrolled .bar {
+    background-color: #333 !important;
+}
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%; /* مخفية */
+        width: 100%;
+        height: 100vh;
+        background: #ffffff;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.5s ease-in-out;
+        z-index: 10000;
+    }
+
+    .nav-links.active {
+        right: 0; /* تظهر */
+    }
+
+    ..nav-links li {
+        margin: 25px 0; /* زدنا المسافة شوي لراحة العين والضغط بالإصبع */
+        margin-right: 0;
+        width: 100%; /* عشان يكون الهوفر على كامل العرض */
+        text-align: center;
+    }
+
+    .nav-links a {
+        color: #333 !important;
+        font-size: 1.6rem; /* حجم مناسب جداً للموبايل */
+        font-weight: 700;
+        text-decoration: none;
+        position: relative;
+        padding: 10px 20px;
+        transition: 0.3s all ease; /* سرعة الحركة */
+    }
+
+    /* --- تأثير الهوفر (Hover Effect) --- */
+    .nav-links a:hover {
+        color: #ff5a5f !important; /* يتغير للون الأحمر المرجاني */
+        letter-spacing: 2px; /* حركة تباعد بسيطة بتعطي فخامة */
+    }
+
+    /* إضافة خط سفلي "ذكي" يظهر عند الهوفر */
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: #ff5a5f;
+        transition: 0.4s ease;
+        transform: translateX(-50%);
+    }
+
+    .nav-links a:hover::after {
+        width: 60%; /* الخط بيفرش تحت الكلمة بنسبة 60% */
+    }
+
+    .hero-content h1 { font-size: 2.2rem; }
+    .hero-content p { font-size: 1rem; padding: 0 20px; }
+    
+    /* حركة الـ X */
+    /* حركة الـ X وتغيير اللون للأسود عند التفعيل */
+.menu-toggle.is-active .bar {
+    background-color: #333 !important; /* هاد السطر بيخلي الـ X أسود */
+}
+
+.menu-toggle.is-active .bar:nth-child(2) { 
+    opacity: 0; 
+}
+
+.menu-toggle.is-active .bar:nth-child(1) { 
+    transform: translateY(11px) rotate(45deg); 
+}
+
+.menu-toggle.is-active .bar:nth-child(3) { 
+    transform: translateY(-11px) rotate(-45deg); 
+}
+/* لما تكون المنيو مفتوحة، حوّل لون اللوجو للأسود */
+.menu-toggle.is-active ~ .logo {
+    color: #333 !important;
+}
+
+/* أو الطريقة الأضمن حسب ترتيب الـ HTML عندك: */
+#navbar:has(.is-active) .logo {
+    color: #333 !important;
+}
+}
+
+/* 6. قسم الرحلات */
+.tours-container {
+    padding: 80px 8%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 40px; /* مسافة مريحة بين الكروت */
+    background: #fff;
+    position: relative;
+    z-index: 1; /* طبقة منخفضة لضمان بقاء المنيو فوقه */
+}
+
+.tour-card {
+    background: #f9f9f9;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.4s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.tour-card:hover { transform: translateY(-10px); }
+
+.tour-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.tour-info { padding: 20px; text-align: right; }
+.tour-info h3 { margin-bottom: 10px; color: #333; }
+.tour-info p { color: #777; font-size: 0.9rem; }
+/* --- إضافات قسم الرحلات المطور --- */
+
+.price-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ff5a5f;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.tour-img {
+    position: relative; /* عشان الـ price-tag يثبت جواتها */
+    overflow: hidden;
+}
+
+/* حركة زووم للصورة عند الهوفر */
+.tour-card:hover .tour-img {
+    transform: scale(1.05);
+    transition: 0.5s;
+}
+
+.tour-details {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    font-size: 0.85rem;
+    color: #888;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.book-btn {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 2px solid #ff5a5f;
+    color: #ff5a5f;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.book-btn:hover {
+    background: #ff5a5f;
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 90, 95, 0.3);
+}
+
+/* --- إعدادات قسم من نحن (About Us) --- */
+.about-container {
+    padding: 100px 8%;
+    background: #fdfdfd;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.about-text {
+    flex: 1;
+    text-align: right;
+}
+
+.about-text h2 {
+    color: #ff5a5f;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.about-text h3 {
+    font-size: 2.2rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+.about-features {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.about-features li {
+    margin-bottom: 15px;
+    color: #444;
+    font-weight: 600;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 20px 20px 0px #ff5a5f; /* حركة هندسية: ظل ملون صلب */
+    transition: 0.4s;
+}
+
+.about-image img:hover {
+    transform: translate(10px, 10px);
+    box-shadow: 0px 0px 0px #ff5a5f; /* يختفي الظل عند الهوفر */
+}
+
+/* التجاوب مع الموبايل */
+@media (max-width: 768px) {
+    .about-content {
+        flex-direction: column-reverse; /* الصورة بتصير تحت النص بالموبايل */
+        text-align: center;
+    }
+    
+    .about-text {
+        text-align: center;
+    }
+
+    .about-text h3 {
+        font-size: 1.8rem;
+    }
+}
+
+/* --- إعدادات قسم الفريق (Team Section) --- */
+.team-container {
+    padding: 100px 8%;
+    background: #fff;
+    text-align: center;
+}
+
+.section-title {
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #ff5a5f;
+    font-weight: bold;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.team-card {
+    background: #f9f9f9;
+    border-radius: 15px;
+    padding: 20px;
+    transition: 0.4s;
+    border-bottom: 4px solid transparent;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    border-bottom: 4px solid #ff5a5f; /* حركة هندسية عند الهوفر */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.team-img {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    border-radius: 50%; /* صورة دائرية */
+    background-size: cover;
+    background-position: center;
+    border: 3px solid #ff5a5f;
+}
+
+.team-info h3 {
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.team-info span {
+    color: #ff5a5f;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.team-info p {
+    font-size: 0.9rem;
+    color: #777;
+    line-height: 1.5;
+}
+
+/* --- إعدادات قسم التواصل (Contact Section) --- */
+.contact-container {
+    padding: 100px 8%;
+    background: #fdfdfd;
+}
+
+.contact-wrapper {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+.contact-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.info-item:hover {
+    transform: translateX(-10px); /* حركة جانبية عند الهوفر */
+}
+
+.info-item .icon {
+    font-size: 2rem;
+    background: #fff5f5;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.info-item h4 {
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.info-item p {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* تنسيق الفورم (Form Styling) */
+.contact-form {
+    flex: 1.5;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.input-group {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #f9f9f9;
+    font-family: 'Cairo', sans-serif;
+    margin-bottom: 20px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: #ff5a5f;
+    background: white;
+    box-shadow: 0 0 10px rgba(255, 90, 95, 0.1);
+}
+
+/* الموبايل (Responsive) */
+@media (max-width: 768px) {
+    .contact-wrapper {
+        flex-direction: column;
+    }
+    .input-group {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* --- إعدادات التذييل (Footer) --- */
+.footer {
+    background: #222; /* لون داكن للفخامة */
+    color: white;
+    padding: 60px 8% 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.footer-logo span {
+    color: #ff5a5f;
+}
+
+.footer-logo p {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.footer-links h3, .footer-contact h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    color: #ff5a5f;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #bbb;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: white;
+    padding-right: 10px; /* حركة هوفر بسيطة */
+}
+
+.footer-contact p {
+    margin-bottom: 10px;
+    color: #bbb;
+}
+
+.social-icons {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #ff5a5f;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.footer-bottom strong {
+    color: white;
+}
+
+/* تعديل للموبايل */
+@media (max-width: 768px) {
+    .footer {
+        text-align: center;
+    }
+    .footer-links a:hover {
+        padding-right: 0;
+    }
+}
